@@ -317,6 +317,14 @@ const params = new URLSearchParams({
 
     const donnees = await reponse.json();
     console.log(donnees.results[0]);
+    console.log(
+  donnees.results.map(s => ({
+    nom: s.nom,
+    adresse: s.adresse,
+    marque: s.marque,
+    ville: s.ville
+  }))
+);
 
     stations.forEach(marker => map.removeLayer(marker));
     stations = [];
