@@ -363,8 +363,7 @@ async function rechercherRestauration(lat, lon, rayon) {
     }
 
     const donnees = await reponse.json();
-    console.log("DONNÉES STATIONS :", donnees);
-alert("API carburant contactée");
+    
 
     if (!donnees || !Array.isArray(donnees.elements)) {
       throw new Error("Réponse restauration invalide");
