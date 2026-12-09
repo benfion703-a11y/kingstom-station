@@ -340,6 +340,8 @@ async function rechercherRestauration(lat, lon, rayon) {
       node["shop"~"convenience|bakery|supermarket"](around:${rayon * 1000},${lat},${lon});
       way["shop"~"convenience|bakery|supermarket"](around:${rayon * 1000},${lat},${lon});
     );
+    node["brand"~"McDonald's|Burger King|KFC|Quick|Subway",i](around:${rayon * 1000},${lat},${lon});
+way["brand"~"McDonald's|Burger King|KFC|Quick|Subway",i](around:${rayon * 1000},${lat},${lon});
     out center tags;
   `;
 
