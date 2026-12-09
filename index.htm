@@ -557,10 +557,14 @@ liste.appendChild(item);
     
 afficherNotification(stations.length);
 
-  } catch (erreur) {
-    console.error(erreur);
-    alert("Erreur de chargement des stations.");
-  }
+  
+} catch (erreur) {
+  console.error("ERREUR KINGSTOM :", erreur);
+  alert("Erreur KINGSTOM : " + erreur.message);
+}
+
+    
+  
 }
 
 function localiser(){
