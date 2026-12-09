@@ -390,6 +390,11 @@ item.innerHTML =
   "<strong>" + station.ville + "</strong><br>" +
   station.adresse + "<br>" +
   "<b>" + prix + " €/L</b><br>" +
+"<span style='color:#d6ad55;font-size:12px'>🕒 Actualisé : " +
+(station[carburantChoisi.replace("_prix","_maj")]
+? new Date(station[carburantChoisi.replace("_prix","_maj")]).toLocaleString("fr-FR")
+: "Date non disponible") +
+"</span><br>" +
   "📍 " + distance + " km de toi<br>" +
   "⏱️ Environ " + tempsTrajet + " min en voiture<br><br>";
 
