@@ -554,7 +554,9 @@ liste.appendChild(item);
       );
     }
 
-    alert(stations.length + " stations chargées !");
+    
+afficherNotification(stations.length);
+
   } catch (erreur) {
     console.error(erreur);
     alert("Erreur de chargement des stations.");
