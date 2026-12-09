@@ -319,17 +319,50 @@ const params = new URLSearchParams({
     const refEnseignes = await fetch(
   "https://static.data.gouv.fr/resources/referentiel-des-noms-et-enseignes-de-stations-service-enrichi-par-openstreetmap/0207ded0-2d19-47af-b1a6-62915ec1b721/20261206-110708/referentiel-stations-osm.csv"
 );
-const csvEnseignes = await refEnseignes.text();
-console.log(csvEnseignes.slice(0, 1000));
-    console.log(donnees.results[0]);
-    console.log(
-  donnees.results.map(s => ({
-    nom: s.nom,
-    adresse: s.adresse,
-    marque: s.marque,
-    ville: s.ville
-  }))
-);
+const lignesCSV = csvEnseignes.replace(/^\uFEFF/, "").trim().split(/\r?\n/);
+
+function lireCSV(ligne, separateur) {
+  const resultat = [];
+  let valeur = "";
+  let guillemets = false;
+
+  for (let i = 0; i < ligne.length; i++) {
+    const c = ligne[i];
+
+    if (c === '"') {
+      if (guillemets && ligne[i + 1] === '"') {
+        valeur += '"';
+        i++;
+      } else {
+        guillemets = !guillemets;
+      }
+    } else if (c === separateur && !guillemets) {
+      resultat.push(valeur.trim());
+      valeur = "";
+    } else {
+      valeur += c;
+    }
+  }
+
+  resultat.push(valeur.trim());
+  return resultat;
+}
+
+const separateur = lignesCSV[0].includes(";") ? ";" : ",";
+const entetes = lireCSV(lignesCSV[0], separateur);
+
+const indexId = entetes.indexOf("id_station_officiel");
+const indexNom = entetes.indexOf("nom_normalise");
+
+const enseignesParId = new Map();
+
+for (let i = 1; i < lignesCSV.length; i++) {
+  const colonnes = lireCSV(lignesCSV[i], separateur);
+
+  if (indexId >= 0 && indexNom >= 0) {
+    enseignesParId.set(colonnes[indexId], colonnes[indexNom]);
+  }
+}
 
     stations.forEach(marker => map.removeLayer(marker));
     stations = [];
