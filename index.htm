@@ -333,17 +333,17 @@ function logoEnseigne(station) {
 }
 async function rechercherRestauration(lat, lon, rayon) {
   const requete = `
-    [out:json][timeout:60];
-    (
-      node["amenity"~"restaurant|fast_food|cafe|food_court"](around:${rayon * 1000},${lat},${lon});
-      way["amenity"~"restaurant|fast_food|cafe|food_court"](around:${rayon * 1000},${lat},${lon});
-      node["shop"~"convenience|bakery|supermarket"](around:${rayon * 1000},${lat},${lon});
-      way["shop"~"convenience|bakery|supermarket"](around:${rayon * 1000},${lat},${lon});
-    );
+  [out:json][timeout:60];
+  (
+    node["amenity"~"restaurant|fast_food|cafe|food_court"](around:${rayon * 1000},${lat},${lon});
+    way["amenity"~"restaurant|fast_food|cafe|food_court"](around:${rayon * 1000},${lat},${lon});
+    node["shop"~"convenience|bakery|supermarket"](around:${rayon * 1000},${lat},${lon});
+    way["shop"~"convenience|bakery|supermarket"](around:${rayon * 1000},${lat},${lon});
     node["brand"~"McDonald's|Burger King|KFC|Quick|Subway",i](around:${rayon * 1000},${lat},${lon});
-way["brand"~"McDonald's|Burger King|KFC|Quick|Subway",i](around:${rayon * 1000},${lat},${lon});
-    out center tags;
-  `;
+    way["brand"~"McDonald's|Burger King|KFC|Quick|Subway",i](around:${rayon * 1000},${lat},${lon});
+  );
+  out center tags;
+`;
 
   try {
     const reponse = await fetch(
