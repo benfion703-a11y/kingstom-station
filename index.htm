@@ -299,6 +299,7 @@ const params = new URLSearchParams({
     if (!reponse.ok) throw new Error("Erreur API");
 
     const donnees = await reponse.json();
+    console.log(donnees.results[0]);
 
     stations.forEach(marker => map.removeLayer(marker));
     stations = [];
