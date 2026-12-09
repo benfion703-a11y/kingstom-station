@@ -362,7 +362,11 @@ async function rechercherRestauration(lat, lon, rayon) {
   
   
 
-    return donnees.elements.map(element => {
+    if (!donnees || !Array.isArray(donnees.elements)) {
+  throw new Error("Réponse restauration invalide");
+}
+
+return donnees.elements.map(element => {
       const tags = element.tags || {};
       const latitude = element.lat ?? element.center?.lat;
       const longitude = element.lon ?? element.center?.lon;
