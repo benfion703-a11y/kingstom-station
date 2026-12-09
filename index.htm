@@ -404,7 +404,13 @@ const params = new URLSearchParams({
 }
 
     const donnees = await reponse.json();
-    console.log("RESTAURANTS TROUVÉS :", donnees.elements.length);
+
+if (!donnees.elements) {
+  console.log("Réponse restauration :", donnees);
+  throw new Error("Réponse du serveur invalide");
+}
+
+console.log("RESTAURANTS TROUVÉS :", donnees.elements.length);
     const lieuxRestauration = await rechercherRestauration(lat, lon, rayon);
     const enseignesParId = new Map();
 
