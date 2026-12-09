@@ -300,6 +300,32 @@ function logoEnseigne(station) {
   if (nom.includes("esso")) return "🔴 ESSO";
 
   return "⛽ STATION INDÉPENDANTE";
+  function afficherNotification(nombre) {
+  const notification = document.createElement("div");
+
+  notification.innerHTML = "👑 KINGSTOM<br>" +
+    nombre + " station(s) trouvée(s)";
+
+  notification.style.cssText = `
+    position:fixed;
+    top:20px;
+    left:50%;
+    transform:translateX(-50%);
+    background:#090909;
+    color:#d6ad55;
+    border:1px solid #d6ad55;
+    padding:15px 22px;
+    border-radius:12px;
+    z-index:99999;
+    text-align:center;
+    font-weight:bold;
+    box-shadow:0 0 15px #d6ad55;
+  `;
+
+  document.body.appendChild(notification);
+
+  setTimeout(() => notification.remove(), 3000);
+}
 }
 async function chargerStations(lat, lon) {
   const rayon = document.getElementById("rayon").value;
