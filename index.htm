@@ -316,6 +316,11 @@ const params = new URLSearchParams({
     if (!reponse.ok) throw new Error("Erreur API");
 
     const donnees = await reponse.json();
+    const refEnseignes = await fetch(
+  "https://static.data.gouv.fr/resources/referentiel-des-noms-et-enseignes-de-stations-service-enrichi-par-openstreetmap/0207ded0-2d19-47af-b1a6-62915ec1b721/20261206-110708/referentiel-stations-osm.csv"
+);
+const csvEnseignes = await refEnseignes.text();
+console.log(csvEnseignes.slice(0, 1000));
     console.log(donnees.results[0]);
     console.log(
   donnees.results.map(s => ({
