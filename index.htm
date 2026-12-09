@@ -333,7 +333,7 @@ function logoEnseigne(station) {
 }
 async function rechercherRestauration(lat, lon, rayon) {
   const requete = `
-    [out:json][timeout:25];
+    [out:json][timeout:60];
     (
       node["amenity"~"restaurant|fast_food|cafe|food_court"](around:${rayon * 1000},${lat},${lon});
       way["amenity"~"restaurant|fast_food|cafe|food_court"](around:${rayon * 1000},${lat},${lon});
