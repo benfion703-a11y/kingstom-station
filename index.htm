@@ -331,6 +331,56 @@ function logoEnseigne(station) {
   setTimeout(() => notification.remove(), 3000);
 }
 }
+async function rechercherRestauration(lat, lon, rayon) {
+  const requete = `
+    [out:json][timeout:25];
+    (
+      node["amenity"~"restaurant|fast_food|cafe|food_court"](around:${rayon * 1000},${lat},${lon});
+      way["amenity"~"restaurant|fast_food|cafe|food_court"](around:${rayon * 1000},${lat},${lon});
+      node["shop"~"convenience|bakery|supermarket"](around:${rayon * 1000},${lat},${lon});
+      way["shop"~"convenience|bakery|supermarket"](around:${rayon * 1000},${lat},${lon});
+    );
+    out center tags;
+  `;
+
+  try {
+    const reponse = await fetch(
+      "https://overpass-api.de/api/interpreter",
+      {
+        method: "POST",
+        body: "data=" + encodeURIComponent(requete)
+      }
+    );
+
+    if (!reponse.ok) throw new Error("Services indisponibles");
+
+    const donnees = await reponse.json();
+
+    return donnees.elements.map(element => {
+      const tags = element.tags || {};
+      const latitude = element.lat ?? element.center?.lat;
+      const longitude = element.lon ?? element.center?.lon;
+
+      let type = "🛒 Boutique";
+
+      if (tags.amenity === "restaurant") type = "🍽️ Restaurant";
+      if (tags.amenity === "fast_food") type = "🍔 Fast-food";
+      if (tags.amenity === "cafe") type = "☕ Café";
+      if (tags.amenity === "food_court") type = "🥪 Restauration";
+
+      return {
+        lat: latitude,
+        lon: longitude,
+        type: type,
+        nom: tags.name || type
+      };
+    }).filter(element => element.lat != null && element.lon != null);
+
+  } catch (erreur) {
+    console.log("Restauration indisponible :", erreur);
+    return [];
+  }
+}
 async function chargerStations(lat, lon) {
   const rayon = document.getElementById("rayon").value;
 
