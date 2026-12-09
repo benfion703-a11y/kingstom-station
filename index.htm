@@ -404,6 +404,9 @@ const medaille = classement === 0 ? "🥇 1ÈRE MOINS CHÈRE" :
 
 item.innerHTML =
   (medaille ? "<strong>" + medaille + "</strong><br><br>" : "") +
+  "<div style='color:#ffd978;font-size:15px;font-weight:bold;margin-bottom:8px'>" +
+  logoEnseigne(station) +
+  "</div>" +
   "<strong>" + station.ville + "</strong><br>" +
   station.adresse + "<br>" +
   "<b>" + prix + " €/L</b><br>" +
