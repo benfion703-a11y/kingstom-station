@@ -313,7 +313,9 @@ const params = new URLSearchParams({
 
   try {
     const reponse = await fetch(url);
-    if (!reponse.ok) throw new Error("Erreur API");
+    if (!reponse.ok) {
+  throw new Error("API : " + reponse.status);
+}
 
     const donnees = await reponse.json();
     const enseignesParId = new Map();
