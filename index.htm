@@ -316,52 +316,59 @@ const params = new URLSearchParams({
     if (!reponse.ok) throw new Error("Erreur API");
 
     const donnees = await reponse.json();
-    const refEnseignes = await fetch(
-  "https://static.data.gouv.fr/resources/referentiel-des-noms-et-enseignes-de-stations-service-enrichi-par-openstreetmap/0207ded0-2d19-47af-b1a6-62915ec1b721/20261206-110708/referentiel-stations-osm.csv"
-);
-const lignesCSV = csvEnseignes.replace(/^\uFEFF/, "").trim().split(/\r?\n/);
+    const enseignesParId = new Map();
 
-function lireCSV(ligne, separateur) {
-  const resultat = [];
-  let valeur = "";
-  let guillemets = false;
+try {
+  const refEnseignes = await fetch(
+    "https://static.data.gouv.fr/resources/referentiel-des-noms-et-enseignes-de-stations-service-enrichi-par-openstreetmap/0207ded0-2d19-47af-b1a6-62915ec1b721/20261206-110708/referentiel-stations-osm.csv"
+  );
 
-  for (let i = 0; i < ligne.length; i++) {
-    const c = ligne[i];
+  if (!refEnseignes.ok) throw new Error("CSV indisponible");
 
-    if (c === '"') {
-      if (guillemets && ligne[i + 1] === '"') {
-        valeur += '"';
-        i++;
+  const csvEnseignes = await refEnseignes.text();
+  const lignesCSV = csvEnseignes.replace(/^\uFEFF/, "").trim().split(/\r?\n/);
+
+  function lireCSV(ligne, separateur) {
+    const resultat = [];
+    let valeur = "";
+    let guillemets = false;
+
+    for (let i = 0; i < ligne.length; i++) {
+      const c = ligne[i];
+
+      if (c === '"') {
+        if (guillemets && ligne[i + 1] === '"') {
+          valeur += '"';
+          i++;
+        } else {
+          guillemets = !guillemets;
+        }
+      } else if (c === separateur && !guillemets) {
+        resultat.push(valeur.trim());
+        valeur = "";
       } else {
-        guillemets = !guillemets;
+        valeur += c;
       }
-    } else if (c === separateur && !guillemets) {
-      resultat.push(valeur.trim());
-      valeur = "";
-    } else {
-      valeur += c;
+    }
+
+    resultat.push(valeur.trim());
+    return resultat;
+  }
+
+  const separateur = lignesCSV[0].includes(";") ? ";" : ",";
+  const entetes = lireCSV(lignesCSV[0], separateur);
+  const indexId = entetes.indexOf("id_station_officiel");
+  const indexNom = entetes.indexOf("nom_normalise");
+
+  for (let i = 1; i < lignesCSV.length; i++) {
+    const colonnes = lireCSV(lignesCSV[i], separateur);
+
+    if (indexId >= 0 && indexNom >= 0) {
+      enseignesParId.set(colonnes[indexId], colonnes[indexNom]);
     }
   }
-
-  resultat.push(valeur.trim());
-  return resultat;
-}
-
-const separateur = lignesCSV[0].includes(";") ? ";" : ",";
-const entetes = lireCSV(lignesCSV[0], separateur);
-
-const indexId = entetes.indexOf("id_station_officiel");
-const indexNom = entetes.indexOf("nom_normalise");
-
-const enseignesParId = new Map();
-
-for (let i = 1; i < lignesCSV.length; i++) {
-  const colonnes = lireCSV(lignesCSV[i], separateur);
-
-  if (indexId >= 0 && indexNom >= 0) {
-    enseignesParId.set(colonnes[indexId], colonnes[indexNom]);
-  }
+} catch (erreur) {
+  console.log("Enseignes indisponibles :", erreur);
 }
 
     stations.forEach(marker => map.removeLayer(marker));
