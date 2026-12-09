@@ -567,7 +567,12 @@ item.innerHTML =
 : "Date non disponible") +
 "</span><br>" +
   "📍 " + distance + " km de toi<br>" +
-  "⏱️ Environ " + tempsTrajet + " min en voiture<br><br>";
+  "⏱️ Environ " + tempsTrajet + " min en voiture<br><br>" +
+"<div style='border-top:1px solid #d6ad55;padding-top:10px;margin-top:8px;color:#ffd978'>" +
+"🍔 <b>À MANGER À PROXIMITÉ</b><br>" +
+"<span style='color:white;font-size:13px'>" +
+blocRestauration +
+"</span></div><br>";
 
 const boutonGPS = document.createElement("button");
 boutonGPS.textContent = "🧭 M'Y GUIDER";
