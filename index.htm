@@ -344,11 +344,21 @@ marker.options.prix = Number(station[carburantChoisi]);
   station.adresse + "<br>" +
   station.cp + " " + station.ville +
   "<hr>" +
-  "<b>Gazole :</b> " + (station.gazole_prix == null ? "Non disponible" : Number(station.gazole_prix).toFixed(3) + " €/L") + "<br>" +
-  "<b>SP95-E10 :</b> " + (station.e10_prix == null ? "Non disponible" : Number(station.e10_prix).toFixed(3) + " €/L") + "<br>" +
-  "<b>SP98 :</b> " + (station.sp98_prix == null ? "Non disponible" : Number(station.sp98_prix).toFixed(3) + " €/L") + "<br>" +
-  "<b>SP95 :</b> " + (station.sp95_prix == null ? "Non disponible" : Number(station.sp95_prix).toFixed(3) + " €/L") + "<br>" +
-  "<b>E85 :</b> " + (station.e85_prix == null ? "Non disponible" : Number(station.e85_prix).toFixed(3) + " €/L")
+
+  "<b>Gazole :</b> " + (station.gazole_prix == null ? "Non disponible" : Number(station.gazole_prix).toFixed(3) + " €/L") +
+  "<br>Actualisé : " + (station.gazole_maj ? new Date(station.gazole_maj).toLocaleString("fr-FR") : "Non renseignée") + "<br><br>" +
+
+  "<b>SP95-E10 :</b> " + (station.e10_prix == null ? "Non disponible" : Number(station.e10_prix).toFixed(3) + " €/L") +
+  "<br>Actualisé : " + (station.e10_maj ? new Date(station.e10_maj).toLocaleString("fr-FR") : "Non renseignée") + "<br><br>" +
+
+  "<b>SP98 :</b> " + (station.sp98_prix == null ? "Non disponible" : Number(station.sp98_prix).toFixed(3) + " €/L") +
+  "<br>Actualisé : " + (station.sp98_maj ? new Date(station.sp98_maj).toLocaleString("fr-FR") : "Non renseignée") + "<br><br>" +
+
+  "<b>SP95 :</b> " + (station.sp95_prix == null ? "Non disponible" : Number(station.sp95_prix).toFixed(3) + " €/L") +
+  "<br>Actualisé : " + (station.sp95_maj ? new Date(station.sp95_maj).toLocaleString("fr-FR") : "Non renseignée") + "<br><br>" +
+
+  "<b>E85 :</b> " + (station.e85_prix == null ? "Non disponible" : Number(station.e85_prix).toFixed(3) + " €/L") +
+  "<br>Actualisé : " + (station.e85_maj ? new Date(station.e85_maj).toLocaleString("fr-FR") : "Non renseignée")
 );
 
       stations.push(marker);
