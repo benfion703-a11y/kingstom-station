@@ -526,6 +526,21 @@ const tempsTrajet = Math.max(2, Math.round(Number(distance) * 2));
 
 const item = document.createElement("div");
 item.className = "station-item";
+const restaurationProche = lieuxRestauration
+  .filter(lieu =>
+    calculerDistance(
+      station.geom.lat,
+      station.geom.lon,
+      lieu.lat,
+      lieu.lon
+    ) <= 0.5
+  );
+
+const blocRestauration = restaurationProche.length
+  ? restaurationProche.map(lieu =>
+      "• " + lieu.type + " : " + lieu.nom
+    ).join("<br>")
+  : "Aucun commerce de restauration recensé à proximité";
 
 const classement = liste.children.length;
 
