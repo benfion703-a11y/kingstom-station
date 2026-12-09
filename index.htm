@@ -421,13 +421,12 @@ const params = new URLSearchParams({
 
 
     let lieuxRestauration = [];
-rechercherRestauration(lat, lon, rayon)
-  .then(resultats => {
-    lieuxRestauration = resultats;
-  })
-  .catch(erreur => {
-    console.log("Restauration indisponible :", erreur);
-  });
+
+try {
+  lieuxRestauration = await rechercherRestauration(lat, lon, rayon);
+} catch (erreur) {
+  console.log("Restauration indisponible :", erreur);
+}
     const enseignesParId = new Map();
 
 try {
