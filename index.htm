@@ -251,6 +251,8 @@ let marqueurVoiture = null;
 document.getElementById("litres").addEventListener("input", calculerEconomies);
 
 function calculerEconomies() {
+  document.getElementById("nombreStations").textContent =
+  stations.length + " stations trouvées";
   const stationsAvecPrix = stations
     .map(marker => marker.options.prix)
     .filter(prix => prix != null);
