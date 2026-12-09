@@ -403,7 +403,14 @@ boutonGPS.textContent = "🧭 M'Y GUIDER";
 
 boutonGPS.onclick = function() {
   const destination = station.geom.lat + "," + station.geom.lon;
-  window.location.href = "https://maps.apple.com/?daddr=" + destination + "&dirflg=d";
+
+  const choix = confirm("OK = Plans Apple\nAnnuler = Waze");
+
+  if (choix) {
+    window.location.href = "https://maps.apple.com/?daddr=" + destination + "&dirflg=d";
+  } else {
+    window.location.href = "https://waze.com/ul?ll=" + destination + "&navigate=yes";
+  }
 };
 
 item.appendChild(boutonGPS);
