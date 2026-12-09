@@ -404,6 +404,7 @@ const params = new URLSearchParams({
 }
 
     const donnees = await reponse.json();
+    const lieuxRestauration = await rechercherRestauration(lat, lon, rayon);
     const enseignesParId = new Map();
 
 try {
